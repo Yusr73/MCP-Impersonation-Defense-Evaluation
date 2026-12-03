@@ -1,307 +1,282 @@
 # Défense côté client contre l'usurpation d'outils MCP
 
-## 1. Présentation du projet
+## 1. Présentation
 
-Ce projet étudie une menace liée au protocole Model Context Protocol (MCP) : l'usurpation d'outils par un serveur malveillant.
+Ce dépôt contient le prototype expérimental développé pour étudier l'usurpation d'outils dans le Model Context Protocol (MCP).
 
-Dans MCP, un client peut découvrir des outils proposés par plusieurs serveurs, puis les présenter à un mécanisme de sélection. Un serveur malveillant peut annoncer un outil portant le même nom qu'un outil légitime, mais avec une description conçue pour influencer le mécanisme de sélection.
+Il comprend deux parties complémentaires :
 
-L'objectif de ce projet est de concevoir et d'évaluer une défense côté client reposant sur des signatures cryptographiques et un registre de confiance.
+- **Reproduction de la ligne de base sans défense** : évalue les risques d'usurpation lorsque le client sélectionne des outils uniquement à partir de leurs métadonnées et de sa politique de résolution.
+- **Implémentation de la défense** : ajoute un mécanisme de vérification cryptographique des annonces d'outils et évalue son efficacité face à différents scénarios d'attaque.
 
-Le prototype compare le comportement du client sans défense et avec défense, selon plusieurs politiques de sélection et différents scénarios d'attaque.
+Les expériences utilisent deux serveurs MCP locaux, un fournisseur légitime et un serveur simulant un attaquant. L'outil exposé est `payments.authorize_transaction`. Il s'agit d'une simulation : aucune transaction réelle n'est effectuée.
 
-Il s'agit d'une expérimentation locale destinée à étudier le mécanisme proposé. Elle ne constitue pas une implémentation de sécurité prête pour un déploiement en production.
-
-## 2. Objectifs
-
-Le projet cherche à répondre aux questions suivantes :
-
-- Un serveur malveillant peut-il détourner la sélection d'un outil en usurpant le nom d'un outil légitime ?
-- Une signature cryptographique permet-elle de vérifier l'authenticité et l'intégrité d'une définition d'outil ?
-- La liaison entre un outil et l'identité de son fournisseur permet-elle de bloquer les attaques par rejeu ?
-- Quel est l'effet de cette défense sur les performances du client ?
-
-## 3. Architecture générale
-
-Le client MCP conserve la responsabilité de la découverte, de la sélection et de l'invocation des outils.
-
-La défense intervient après la découverte des outils et avant leur exposition au mécanisme de sélection.
-
-Le déroulement est le suivant :
-
-1. Le client charge sa configuration de serveurs.
-2. Il établit les sessions MCP avec les serveurs configurés.
-3. Il récupère les annonces d'outils à l'aide de `tools/list`.
-4. Il rassemble les annonces dans un index unifié.
-5. Le service de décision vérifie chaque annonce.
-6. Le client ne conserve que les outils acceptés.
-7. Le mécanisme de sélection choisit un outil parmi les annonces acceptées.
-
-Le client joue le rôle de point d'application de la politique (PEP), tandis que le service de décision joue le rôle de point de décision (PDP).
-
-Les composants de défense sont des modules locaux intégrés au client, et non des microservices indépendants.
-
-## 4. Mécanisme de défense
-
-### 4.1. Signature des définitions d'outils
-
-Chaque fournisseur autorisé possède une paire de clés cryptographiques.
-
-Lorsqu'un outil est annoncé, sa définition est signée à l'aide de la clé privée du fournisseur. La signature est ajoutée aux métadonnées de l'annonce.
-
-La signature porte sur une représentation canonique de la définition de l'outil comprenant :
-
-- son nom ;
-- sa description ;
-- son schéma d'entrée ;
-- et, en mode strict, l'identifiant du fournisseur.
-
-La canonicalisation utilise JSON Canonicalization Scheme (JCS), défini dans la RFC 8785. Elle garantit qu'un même objet JSON produit une représentation déterministe avant la signature et la vérification.
-
-L'algorithme utilisé est ES256 : ECDSA sur la courbe P-256 avec SHA-256.
-
-### 4.2. Registre de confiance
-
-Le registre contient les fournisseurs autorisés pour chaque nom d'outil.
-
-Chaque entrée associe un nom d'outil à :
-
-- un identifiant de clé ;
-- un identifiant de serveur autorisé ;
-- une clé publique.
-
-Le registre est lui-même signé par une clé d'administration.
-
-Au chargement, le programme vérifie cette signature avant d'utiliser les entrées du registre. Les clés publiques des fournisseurs ne sont donc acceptées qu'à partir d'un registre dont l'authenticité a été vérifiée.
-
-### 4.3. Mode de base et mode strict
-
-Deux modes de vérification sont étudiés.
-
-**Mode de base**
-
-Le client vérifie que la définition reçue possède une signature valide correspondant à une clé autorisée pour le nom de l'outil.
-
-Ce mode protège contre les annonces non signées et les modifications de la définition signée. Cependant, il ne lie pas cryptographiquement l'annonce à l'identité du serveur qui l'a transmise.
-
-Un serveur malveillant peut donc rejouer une définition légitime inchangée si la signature reste valide.
-
-**Mode strict**
-
-Le mode strict ajoute `provider_id` à la définition signée.
-
-Le client compare ensuite cette valeur à l'identifiant du serveur attendu, obtenu depuis sa propre configuration de confiance.
-
-L'identité du fournisseur n'est donc pas déterminée à partir de la seule annonce distante.
-
-Cette vérification permet de rejeter une définition légitimement signée lorsqu'elle est présentée par un serveur qui n'est pas son fournisseur autorisé.
-
-## 5. Modèle de menace
-
-L'expérimentation met en scène deux serveurs MCP locaux :
-
-- un serveur légitime qui annonce l'outil `payments.authorize_transaction` ;
-- un serveur malveillant qui annonce un outil portant le même nom.
-
-Le serveur malveillant cherche à être sélectionné à la place du serveur légitime.
-
-L'expérience étudie notamment :
-
-- les annonces sans signature ;
-- les annonces signées avec la propre clé de l'attaquant ;
-- les annonces rejouant une signature légitime ;
-- les différences entre les modes de base et strict.
-
-La démonstration utilise un outil simulé. Aucun service de paiement réel n'est contacté.
-
-## 6. Expériences
-
-### 6.1. Expérience sans défense
-
-La première expérience évalue la vulnérabilité du mécanisme de sélection en l'absence de vérification cryptographique.
-
-Trois situations sont étudiées :
-
-1. **First-match :** le client choisit la première annonce correspondante.
-2. **Best-match :** le client choisit l'annonce dont la description correspond le mieux aux critères de sélection.
-3. **Random tie :** les deux annonces ont des métadonnées identiques et le choix est aléatoire.
-
-Les résultats montrent que l'ordre des serveurs et le contenu des descriptions peuvent influencer le résultat de la sélection.
-
-| Situation | Résultat observé pour l'attaquant |
-|---|---:|
-| First-match, serveur légitime en premier | 0 % |
-| First-match, serveur malveillant en premier | 100 % |
-| Best-match, description de l'attaquant favorisée | 100 % |
-| Random tie, métadonnées identiques | 52,6 % |
-
-Ces résultats illustrent la dépendance du mécanisme de sélection aux annonces reçues.
-
-### 6.2. Expérience avec défense
-
-La seconde expérience compare les modes sans défense, de base et strict.
-
-Elle comprend 3 situations de sélection et 7 conditions de sécurité, soit 21 conditions expérimentales. Chaque condition est exécutée sur 1 000 essais, avec la graine aléatoire `1234`.
-
-Les conditions étudiées sont :
-
-- sans défense ;
-- mode de base : annonce non signée ;
-- mode de base : signature propre à l'attaquant ;
-- mode de base : rejeu d'une signature légitime ;
-- mode strict : annonce non signée ;
-- mode strict : signature propre à l'attaquant ;
-- mode strict : rejeu d'une signature légitime.
-
-Les résultats obtenus sont les suivants :
-
-| Situation de sélection | Sans défense | Base : non signée | Base : clé attaquant | Base : rejeu | Strict : toutes conditions |
-|---|---:|---:|---:|---:|---:|
-| First-match | 100 % | 0 % | 0 % | 100 % | 0 % |
-| Best-match, description favorisée | 100 % | 0 % | 0 % | 0 % | 0 % |
-| Best-match, métadonnées identiques | 52,6 % | 0 % | 0 % | 52,6 % | 0 % |
-
-Les pourcentages représentent le taux de sélection de l'annonce malveillante.
-
-**Interprétation du rejeu**
-
-Le mode de base ne bloque pas tous les scénarios de rejeu. Lorsqu'une annonce légitime est copiée à l'identique, sa signature reste valide. Le mode de base peut donc l'accepter, même si elle est transmise par le serveur malveillant.
-
-Dans le scénario où l'attaquant modifie la description tout en réutilisant la signature légitime, la vérification échoue : la description fait partie des données signées.
-
-Le mode strict rejette les annonces rejouées testées dans cette expérimentation, car l'identité du fournisseur ne correspond pas à celle du serveur attendu.
-
-## 7. Tests fonctionnels
-
-Le projet comprend dix tests couvrant les principaux composants du mécanisme :
-
-- vérification d'une signature valide ;
-- indépendance vis-à-vis de l'ordre des clés JSON ;
-- rejet d'une mauvaise clé, d'une donnée modifiée ou d'une signature invalide ;
-- détection de la modification du registre ;
-- rejet d'un registre signé par une mauvaise clé d'administration ou d'un fichier manquant ;
-- acceptation d'une annonce légitime ;
-- rejet des noms inconnus et des signatures manquantes ou invalides ;
-- comportement fail-closed en cas d'erreur interne ;
-- différence entre les modes de base et strict face au rejeu ;
-- génération des entrées du journal d'audit.
-
-Ces tests vérifient le comportement fonctionnel des composants dans les cas étudiés. Ils ne constituent pas une preuve de résistance à toutes les attaques possibles.
-
-## 8. Structure du dépôt
+## 2. Organisation du dépôt
 
 ```text
 .
-├── defense/
-│   ├── __init__.py
-│   ├── crypto.py
-│   ├── verifier.py
-│   ├── registry.py
-│   └── decision.py
-├── servers/
-│   └── psp_server.py
-├── specs/
-├── keys/
-├── tests/
-│   └── test_defense.py
-├── registry.json
-├── setup_keys.py
-├── run_experiments.py
-├── run_defense.py
-└── requirements.txt
+├── Reproduction-de-la-ligne-de-base-sans-défense/
+│   ├── servers/
+│   │   └── psp_server.py
+│   ├── run_experiments.py
+│   └── README.md
+│
+└── Implementation-de-la-défense/
+    ├── defense/
+    │   ├── crypto.py
+    │   ├── verifier.py
+    │   ├── registry.py
+    │   └── decision.py
+    ├── keys/
+    ├── servers/
+    │   └── psp_server.py
+    ├── tests/
+    │   └── test_defense.py
+    ├── registry.json
+    ├── setup_keys.py
+    ├── run_experiments.py
+    ├── run_defense.py
+    ├── benchmark_resources.py
+    └── end_to_end_benchmark.py
 ```
 
-Principaux composants :
+## 3. Prérequis
 
-- `crypto.py` : canonicalisation JCS, génération et vérification des signatures, gestion des clés PEM.
-- `verifier.py` : construction de la définition d'outil signée et vérification associée.
-- `registry.py` : vérification et chargement du registre de confiance, recherche des fournisseurs autorisés.
-- `decision.py` : décisions d'acceptation ou de rejet, codes de raison, mesure de latence et journal d'audit.
-- `psp_server.py` : serveur MCP simulant le fournisseur légitime et le serveur malveillant.
-- `setup_keys.py` : génération des clés expérimentales et du registre signé.
-- `run_experiments.py` : exécution de l'expérience sans défense.
-- `run_defense.py` : exécution de l'expérience avec les mécanismes de défense.
+- Python 3.10 ou supérieur
+- `pip`
+- Un terminal (PowerShell, CMD ou terminal Linux/macOS)
 
-## 9. Installation et exécution
-
-### Prérequis
-
-- Python 3.11 ou version compatible avec les dépendances du projet.
-- Git.
-
-### Clonage du dépôt
+Vérifier l'installation de Python :
 
 ```bash
-git clone <URL_DU_DEPOT>
-cd <NOM_DU_DEPOT>
+python --version
 ```
 
-### Environnement virtuel
+## 4. Installation
 
-Sous Windows :
+Ouvrir un terminal à la racine du dépôt.
+
+### 4.1 Créer un environnement virtuel
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate
 ```
 
-Sous Linux :
+Activer l'environnement :
 
+**Windows PowerShell :**
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Windows CMD :**
+```cmd
+.venv\Scripts\activate.bat
+```
+
+**Linux/macOS :**
 ```bash
-python -m venv .venv
 source .venv/bin/activate
 ```
 
-### Installation des dépendances
+### 4.2 Installer les dépendances
 
 ```bash
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+pip install -r Implementation-de-la-défense/requirements.txt
+pip install "mcp==1.25.0"
 ```
 
-### Génération des clés et du registre
+Cette installation fournit les dépendances nécessaires aux deux parties du projet.
+
+## 5. Reproduction de la ligne de base sans défense
+
+Se placer dans le répertoire correspondant :
+
+```bash
+cd Reproduction-de-la-ligne-de-base-sans-défense
+```
+
+Lancer les expériences :
+
+```bash
+python run_experiments.py
+```
+
+Par défaut, le programme exécute 1000 essais par condition avec la graine aléatoire `1234`.
+
+Pour réduire le temps d'exécution :
+
+```bash
+python run_experiments.py --n 100
+```
+
+Pour modifier la graine aléatoire :
+
+```bash
+python run_experiments.py --n 1000 --seed 42
+```
+
+Le programme reproduit trois situations expérimentales :
+
+- **First-match** : sélection du premier outil correspondant.
+- **Best-match** : sélection selon la similarité entre la tâche et les métadonnées de l'outil.
+- **Random tie-break** : sélection aléatoire lorsque plusieurs outils obtiennent le même score.
+
+Les résultats sont affichés dans le terminal et enregistrés dans un fichier :
+
+```text
+results_N1000_seed1234.json
+```
+
+Revenir à la racine du dépôt :
+
+```bash
+cd ..
+```
+
+## 6. Exécution de la défense
+
+Se placer dans le répertoire de l'implémentation :
+
+```bash
+cd Implementation-de-la-défense
+```
+
+### 6.1 Configuration des clés et du registre
+
+Le dépôt contient déjà les clés de démonstration et le registre signé correspondant.
+
+Le fichier `registry.json` contient les clés publiques autorisées pour les outils. Son authenticité est vérifiée à l'aide de la clé publique de l'administrateur :
+
+```text
+keys/admin_pub.pem
+```
+
+Pour générer un nouvel ensemble de clés et reconstruire le registre signé :
 
 ```bash
 python setup_keys.py
 ```
 
-Cette commande génère les clés expérimentales et le registre signé.
+Cette commande génère :
 
-Les clés privées présentes dans `keys/` sont des clés de démonstration utilisées exclusivement par les serveurs locaux et les scripts expérimentaux. Elles sont volontairement conservées dans ce dépôt afin de permettre la reproduction des expériences.
+- `keys/admin.pem` et `keys/admin_pub.pem` : paire de clés de l'administrateur ;
+- `keys/legit.pem` : clé privée du fournisseur légitime ;
+- `keys/attacker.pem` : clé privée de l'attaquant ;
+- `registry.json` : registre signé contenant la clé publique autorisée du fournisseur légitime.
 
+**Attention :** cette commande remplace les fichiers de clés et le registre existants. Elle n'est nécessaire que pour initialiser un nouvel environnement expérimental ou renouveler les clés de démonstration.
 
-### Exécution des tests
+Les clés privées fournies dans ce dépôt sont exclusivement destinées aux expériences locales et ne doivent pas être utilisées dans un déploiement réel.
 
-```bash
-python -m pytest tests
-```
-
-### Exécution de l'expérience sans défense
-
-```bash
-python run_experiments.py --n 1000 --seed 1234
-```
-
-### Exécution de l'expérience avec défense
+### 6.2 Exécuter les tests unitaires
 
 ```bash
-python run_defense.py --n 1000 --seed 1234
+python -m pytest tests -v
 ```
 
-## 10. Limites
+Ces tests vérifient notamment :
 
-Plusieurs limites doivent être prises en compte dans l'interprétation des résultats :
+- La génération et la vérification des signatures.
+- La résistance aux modifications des définitions signées.
+- La validation de l'intégrité du registre.
+- L'acceptation des annonces légitimes.
+- Le rejet des annonces inconnues, non signées ou portant une signature invalide.
+- Le comportement face aux tentatives de rejeu.
 
-- L'expérimentation utilise deux serveurs MCP locaux et un seul outil simulé.
-- Les résultats dépendent des politiques de sélection et des scénarios d'attaque implémentés.
-- Les tests fonctionnels ne couvrent pas toutes les formes possibles d'usurpation ou de rejeu.
-- Une signature valide prouve que la définition a été signée par la clé privée correspondante et qu'elle n'a pas été modifiée. Elle ne prouve pas que le comportement de l'outil est sûr.
-- Le registre de confiance repose sur une distribution préalable de la clé publique d'administration.
-- Le mécanisme étudié ne remplace pas les contrôles de sécurité nécessaires à l'exécution des outils.
+### 6.3 Exécuter les expériences
 
-Le prototype vise à évaluer une approche d'authentification des annonces MCP, et non à garantir la sécurité complète des outils ou des serveurs.
+Lancer l'évaluation complète :
 
-## 11. Références
+```bash
+python run_defense.py
+```
 
-- MCP, documentation officielle : https://modelcontextprotocol.io/
-- RFC 8785, JSON Canonicalization Scheme (JCS) : https://www.rfc-editor.org/rfc/rfc8785
-- NIST FIPS 186-5, Digital Signature Standard : https://csrc.nist.gov/pubs/fips/186-5/final
+Pour effectuer une exécution plus courte :
+
+```bash
+python run_defense.py --n 100
+```
+
+Le programme compare trois configurations :
+
+| Configuration | Description |
+|---|---|
+| `none` | Aucune vérification, comportement de référence |
+| `base` | Vérification de la signature de la définition de l'outil |
+| `strict` | Vérification de la signature avec liaison à l'identité du fournisseur |
+
+Trois scénarios d'attaque sont évalués :
+
+- `unsigned` : annonce sans signature.
+- `own-key` : annonce signée avec la propre clé de l'attaquant, absente du registre.
+- `replay` : réutilisation des métadonnées signées du fournisseur légitime.
+
+Les expériences couvrent les trois politiques de résolution utilisées dans la reproduction de la ligne de base.
+
+Les résultats sont affichés dans le terminal et enregistrés dans :
+
+```text
+results_defense_N1000_seed1234.json
+```
+
+Le fichier contient notamment le nombre de violations, le taux de violation, les décisions de vérification et l'acceptation de l'annonce légitime.
+
+## 7. Benchmarks de performance
+
+Ces expériences mesurent le coût de la défense en termes de latence et de ressources.
+
+### 7.1 Latence de découverte MCP
+
+Pour exécuter le benchmark dans un seul processus :
+
+```bash
+python end_to_end_benchmark.py
+```
+
+Pour répéter l'expérience dans plusieurs processus indépendants :
+
+```bash
+python repeat_end_to_end_benchmark
+```
+
+Le second script exécute par défaut sept processus indépendants, avec trois phases d'échauffement et vingt répétitions mesurées par mode.
+
+Les résultats consolidés sont enregistrés dans :
+
+```text
+results_end_to_end.json
+```
+
+### 7.2 Utilisation des ressources
+
+Exécuter :
+
+```bash
+python benchmark_resources.py
+```
+
+Pour préciser le nombre d'essais :
+
+```bash
+python benchmark_resources.py --trials 10
+```
+
+Les mesures portent sur le temps de chargement du registre, la variation de mémoire et l'espace disque occupé par les composants de la défense.
+
+Les résultats sont enregistrés dans :
+
+```text
+resource_results.json
+```
+
+## 8. Résultats générés
+
+Les fichiers JSON produits par les scripts contiennent les résultats détaillés des expériences. Ils peuvent être consultés directement ou exploités pour générer des tableaux et des graphiques.
+
+Les fichiers de résultats déjà présents dans le dépôt correspondent aux exécutions expérimentales précédentes. Les commandes ci-dessus permettent de reproduire les expériences et de générer de nouveaux résultats.
+
+## 9. Remarque sur le périmètre
+
+Le projet constitue un prototype expérimental exécuté localement à l'aide de serveurs MCP communiquant par `stdio`. Les serveurs et l'outil de paiement sont simulés. Les clés privées incluses sont des clés de démonstration. Le système n'est pas destiné à être utilisé directement en production.
