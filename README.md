@@ -268,7 +268,6 @@ Cette commande génère les clés expérimentales et le registre signé.
 
 Les clés privées présentes dans `keys/` sont des clés de démonstration utilisées exclusivement par les serveurs locaux et les scripts expérimentaux. Elles sont volontairement conservées dans ce dépôt afin de permettre la reproduction des expériences.
 
-Elles ne doivent jamais être réutilisées dans un environnement réel ou considérées comme des secrets protégés.
 
 ### Exécution des tests
 
