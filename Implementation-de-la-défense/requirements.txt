@@ -1,0 +1,5 @@
+mcp>=1.25,<2
+cryptography
+rfc8785
+pytest
+psutil

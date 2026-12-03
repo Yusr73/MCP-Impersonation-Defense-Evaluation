@@ -1,0 +1,3532 @@
+{
+  "benchmark": "repeated_end_to_end_mcp_discovery",
+  "independent_processes": 7,
+  "repetitions_per_mode_per_process": 20,
+  "warmup_per_mode_per_process": 3,
+  "base_seed": 1234,
+  "aggregation": "For each mode, report the median across independent processes of the per-process median, mean, and P95. Ranges show the minimum and maximum process-level statistic.",
+  "aggregate_results": {
+    "none": {
+      "median_of_process_medians_ms": 2634.2068,
+      "median_of_process_means_ms": 2474.1165,
+      "median_of_process_p95_ms": 2838.9058,
+      "process_median_range_ms": [
+        1928.3875,
+        2812.5308
+      ],
+      "process_mean_range_ms": [
+        1944.6142,
+        2892.3562
+      ],
+      "process_p95_range_ms": [
+        1986.318,
+        3574.2612
+      ]
+    },
+    "base": {
+      "median_of_process_medians_ms": 2627.3176,
+      "median_of_process_means_ms": 2478.3518,
+      "median_of_process_p95_ms": 2888.382,
+      "process_median_range_ms": [
+        1937.2133,
+        2852.3304
+      ],
+      "process_mean_range_ms": [
+        1955.8389,
+        2880.6628
+      ],
+      "process_p95_range_ms": [
+        1997.4591,
+        3352.8563
+      ],
+      "overhead_vs_none_ms": -6.8892,
+      "overhead_vs_none_percent": -0.26
+    },
+    "strict": {
+      "median_of_process_medians_ms": 2643.2769,
+      "median_of_process_means_ms": 2507.6278,
+      "median_of_process_p95_ms": 2967.642,
+      "process_median_range_ms": [
+        1927.5734,
+        2855.2333
+      ],
+      "process_mean_range_ms": [
+        1940.218,
+        2981.9652
+      ],
+      "process_p95_range_ms": [
+        1999.9026,
+        3785.8757
+      ],
+      "overhead_vs_none_ms": 9.0701,
+      "overhead_vs_none_percent": 0.34
+    }
+  },
+  "process_results": [
+    {
+      "benchmark": "end_to_end_mcp_discovery",
+      "scope": "From immediately before local stdio server connections until the final Candidate catalogue is ready.",
+      "included": [
+        "local stdio server process launch",
+        "MCP session initialization",
+        "tools/list request and response",
+        "announcement aggregation",
+        "defense decision in base/strict",
+        "final Candidate catalogue construction"
+      ],
+      "excluded": [
+        "trust registry loading (measured separately)",
+        "tool resolution and invocation",
+        "session/process cleanup after catalogue construction"
+      ],
+      "workload": {
+        "servers": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "server_order": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "tool_per_server": 1,
+        "attacker_signature": "unsigned in all modes",
+        "legitimate_signature": "base payload in none/base; provider-bound in strict"
+      },
+      "repetitions": 20,
+      "warmup": 3,
+      "seed": 1234,
+      "randomized_mode_order": true,
+      "registry_load_ms_outside_timer": 16.3473,
+      "python_version": "3.13.17",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "results": {
+        "none": {
+          "runs": 20,
+          "mean_ms": 2150.7319,
+          "median_ms": 2018.9046,
+          "p95_ms": 2699.5075,
+          "min_ms": 1968.2923,
+          "max_ms": 2744.5315,
+          "samples_ms": [
+            2338.8646,
+            2432.2008,
+            2057.428,
+            1989.848,
+            2027.202,
+            1998.3131,
+            1968.2923,
+            1977.3347,
+            2018.0187,
+            2049.4278,
+            2019.7906,
+            1978.4344,
+            1992.8633,
+            1989.9907,
+            2008.7241,
+            1989.535,
+            2744.5315,
+            2699.5075,
+            2299.2157,
+            2435.1151
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            }
+          ]
+        },
+        "base": {
+          "runs": 20,
+          "mean_ms": 2206.6574,
+          "median_ms": 2040.2159,
+          "p95_ms": 2771.8721,
+          "min_ms": 1940.4627,
+          "max_ms": 3023.3928,
+          "samples_ms": [
+            2561.7637,
+            2450.0668,
+            2541.6177,
+            2024.1758,
+            1995.5514,
+            1998.6559,
+            1940.4627,
+            1999.5891,
+            2009.2757,
+            2056.256,
+            1997.3686,
+            1942.0418,
+            1994.0004,
+            2002.9314,
+            2223.3157,
+            2134.3852,
+            2771.8721,
+            3023.3928,
+            2275.0929,
+            2191.3329
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        },
+        "strict": {
+          "runs": 20,
+          "mean_ms": 2136.4962,
+          "median_ms": 2027.0147,
+          "p95_ms": 2390.2279,
+          "min_ms": 1952.7038,
+          "max_ms": 3075.1573,
+          "samples_ms": [
+            2389.3698,
+            2390.2279,
+            2141.5934,
+            2032.11,
+            2021.9195,
+            1966.7722,
+            1998.6841,
+            1952.7038,
+            2009.1818,
+            1999.8112,
+            1972.4239,
+            2045.1942,
+            2009.8755,
+            2017.0316,
+            2055.1569,
+            2002.9873,
+            3075.1573,
+            2188.2082,
+            2259.0288,
+            2202.4864
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "benchmark": "end_to_end_mcp_discovery",
+      "scope": "From immediately before local stdio server connections until the final Candidate catalogue is ready.",
+      "included": [
+        "local stdio server process launch",
+        "MCP session initialization",
+        "tools/list request and response",
+        "announcement aggregation",
+        "defense decision in base/strict",
+        "final Candidate catalogue construction"
+      ],
+      "excluded": [
+        "trust registry loading (measured separately)",
+        "tool resolution and invocation",
+        "session/process cleanup after catalogue construction"
+      ],
+      "workload": {
+        "servers": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "server_order": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "tool_per_server": 1,
+        "attacker_signature": "unsigned in all modes",
+        "legitimate_signature": "base payload in none/base; provider-bound in strict"
+      },
+      "repetitions": 20,
+      "warmup": 3,
+      "seed": 1235,
+      "randomized_mode_order": true,
+      "registry_load_ms_outside_timer": 16.3435,
+      "python_version": "3.13.17",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "results": {
+        "none": {
+          "runs": 20,
+          "mean_ms": 2777.7637,
+          "median_ms": 2634.2068,
+          "p95_ms": 3356.1185,
+          "min_ms": 2266.0079,
+          "max_ms": 3357.8773,
+          "samples_ms": [
+            2710.7834,
+            2553.8591,
+            2630.3115,
+            2374.107,
+            2266.0079,
+            2638.1021,
+            2326.9798,
+            2945.062,
+            3141.4546,
+            2535.9725,
+            2843.6052,
+            2503.5477,
+            2524.4821,
+            2501.3126,
+            2377.1672,
+            3357.8773,
+            3356.1185,
+            3332.3033,
+            3350.699,
+            3285.5218
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            }
+          ]
+        },
+        "base": {
+          "runs": 20,
+          "mean_ms": 2779.7543,
+          "median_ms": 2627.3176,
+          "p95_ms": 3352.8563,
+          "min_ms": 2355.8487,
+          "max_ms": 3555.0825,
+          "samples_ms": [
+            3555.0825,
+            2607.0895,
+            2750.5377,
+            2407.9426,
+            2384.2126,
+            2413.2087,
+            2699.9855,
+            2355.8487,
+            2684.355,
+            2573.0372,
+            2542.7385,
+            2525.4602,
+            2647.5458,
+            2489.9986,
+            2524.5713,
+            3180.9486,
+            3334.3204,
+            3352.8563,
+            3304.3666,
+            3260.9797
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        },
+        "strict": {
+          "runs": 20,
+          "mean_ms": 2860.0338,
+          "median_ms": 2643.2769,
+          "p95_ms": 3412.9689,
+          "min_ms": 2270.2936,
+          "max_ms": 3560.585,
+          "samples_ms": [
+            2736.7494,
+            2608.1807,
+            2270.2936,
+            2640.7861,
+            2511.1415,
+            2579.2387,
+            3412.9689,
+            2510.1259,
+            2924.8296,
+            3560.585,
+            2615.3536,
+            2569.6932,
+            2467.8929,
+            2514.7324,
+            2645.7678,
+            3372.1388,
+            3346.5533,
+            3310.3754,
+            3319.2233,
+            3284.0454
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "benchmark": "end_to_end_mcp_discovery",
+      "scope": "From immediately before local stdio server connections until the final Candidate catalogue is ready.",
+      "included": [
+        "local stdio server process launch",
+        "MCP session initialization",
+        "tools/list request and response",
+        "announcement aggregation",
+        "defense decision in base/strict",
+        "final Candidate catalogue construction"
+      ],
+      "excluded": [
+        "trust registry loading (measured separately)",
+        "tool resolution and invocation",
+        "session/process cleanup after catalogue construction"
+      ],
+      "workload": {
+        "servers": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "server_order": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "tool_per_server": 1,
+        "attacker_signature": "unsigned in all modes",
+        "legitimate_signature": "base payload in none/base; provider-bound in strict"
+      },
+      "repetitions": 20,
+      "warmup": 3,
+      "seed": 1236,
+      "randomized_mode_order": true,
+      "registry_load_ms_outside_timer": 15.3326,
+      "python_version": "3.13.17",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "results": {
+        "none": {
+          "runs": 20,
+          "mean_ms": 2672.0524,
+          "median_ms": 2776.9469,
+          "p95_ms": 3442.2226,
+          "min_ms": 1978.8495,
+          "max_ms": 3604.5768,
+          "samples_ms": [
+            3337.5072,
+            3018.9432,
+            2788.5115,
+            2746.4429,
+            2771.4874,
+            2975.6267,
+            2800.9334,
+            3604.5768,
+            2106.8844,
+            2147.5838,
+            2064.6215,
+            2236.0169,
+            1997.982,
+            1997.3211,
+            1978.8495,
+            3442.2226,
+            2782.4064,
+            2754.3425,
+            3001.8661,
+            2886.9217
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            }
+          ]
+        },
+        "base": {
+          "runs": 20,
+          "mean_ms": 2660.2344,
+          "median_ms": 2809.3098,
+          "p95_ms": 3318.6691,
+          "min_ms": 1934.2094,
+          "max_ms": 3386.4134,
+          "samples_ms": [
+            3318.6691,
+            3386.4134,
+            2963.2742,
+            2804.9053,
+            2822.4156,
+            2776.5826,
+            2877.005,
+            2839.6644,
+            2136.1591,
+            2180.917,
+            2073.2464,
+            1944.2838,
+            1934.2094,
+            2300.0037,
+            2417.4893,
+            2865.4531,
+            2812.8917,
+            2937.1923,
+            3008.1855,
+            2805.7278
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        },
+        "strict": {
+          "runs": 20,
+          "mean_ms": 2832.2533,
+          "median_ms": 2781.4502,
+          "p95_ms": 3785.8757,
+          "min_ms": 2113.2303,
+          "max_ms": 4252.8298,
+          "samples_ms": [
+            3242.0313,
+            4252.8298,
+            2788.054,
+            2774.8465,
+            2693.8807,
+            3017.0408,
+            3785.8757,
+            2477.9031,
+            2148.4605,
+            2199.0874,
+            2501.5843,
+            2349.1701,
+            2265.808,
+            2353.2221,
+            2113.2303,
+            3751.7055,
+            2975.4824,
+            2975.2877,
+            2942.493,
+            3037.0735
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "benchmark": "end_to_end_mcp_discovery",
+      "scope": "From immediately before local stdio server connections until the final Candidate catalogue is ready.",
+      "included": [
+        "local stdio server process launch",
+        "MCP session initialization",
+        "tools/list request and response",
+        "announcement aggregation",
+        "defense decision in base/strict",
+        "final Candidate catalogue construction"
+      ],
+      "excluded": [
+        "trust registry loading (measured separately)",
+        "tool resolution and invocation",
+        "session/process cleanup after catalogue construction"
+      ],
+      "workload": {
+        "servers": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "server_order": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "tool_per_server": 1,
+        "attacker_signature": "unsigned in all modes",
+        "legitimate_signature": "base payload in none/base; provider-bound in strict"
+      },
+      "repetitions": 20,
+      "warmup": 3,
+      "seed": 1237,
+      "randomized_mode_order": true,
+      "registry_load_ms_outside_timer": 12.5013,
+      "python_version": "3.13.17",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "results": {
+        "none": {
+          "runs": 20,
+          "mean_ms": 2892.3562,
+          "median_ms": 2812.5308,
+          "p95_ms": 3574.2612,
+          "min_ms": 2347.2804,
+          "max_ms": 3605.7657,
+          "samples_ms": [
+            2755.5952,
+            2740.3272,
+            2347.2804,
+            2921.3351,
+            3605.7657,
+            2857.3744,
+            2809.9268,
+            2828.4144,
+            2785.5119,
+            2734.0141,
+            3019.1779,
+            2846.7424,
+            3574.2612,
+            2815.1348,
+            2748.1828,
+            2769.7023,
+            3289.7529,
+            2748.1558,
+            2899.4301,
+            2751.0389
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            }
+          ]
+        },
+        "base": {
+          "runs": 20,
+          "mean_ms": 2880.6628,
+          "median_ms": 2852.3304,
+          "p95_ms": 3182.9929,
+          "min_ms": 2368.7031,
+          "max_ms": 3725.5856,
+          "samples_ms": [
+            2852.7589,
+            2921.6307,
+            2368.7031,
+            2782.8349,
+            3725.5856,
+            2893.847,
+            2851.9018,
+            2858.3378,
+            2786.5364,
+            2871.6053,
+            2817.4238,
+            2904.5447,
+            2949.4005,
+            2875.2436,
+            2782.9822,
+            3182.9929,
+            2735.6385,
+            2821.6514,
+            2849.1112,
+            2780.5254
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        },
+        "strict": {
+          "runs": 20,
+          "mean_ms": 2981.9652,
+          "median_ms": 2855.2333,
+          "p95_ms": 3408.7395,
+          "min_ms": 2581.6397,
+          "max_ms": 4067.9968,
+          "samples_ms": [
+            2852.1126,
+            4067.9968,
+            3158.9671,
+            3338.4228,
+            3088.8386,
+            2821.6198,
+            2879.6157,
+            2943.0753,
+            2808.9833,
+            2983.079,
+            2858.3541,
+            2784.203,
+            3408.7395,
+            2717.5343,
+            2823.9976,
+            2581.6397,
+            3257.3171,
+            2744.1967,
+            2742.8387,
+            2777.7724
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "benchmark": "end_to_end_mcp_discovery",
+      "scope": "From immediately before local stdio server connections until the final Candidate catalogue is ready.",
+      "included": [
+        "local stdio server process launch",
+        "MCP session initialization",
+        "tools/list request and response",
+        "announcement aggregation",
+        "defense decision in base/strict",
+        "final Candidate catalogue construction"
+      ],
+      "excluded": [
+        "trust registry loading (measured separately)",
+        "tool resolution and invocation",
+        "session/process cleanup after catalogue construction"
+      ],
+      "workload": {
+        "servers": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "server_order": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "tool_per_server": 1,
+        "attacker_signature": "unsigned in all modes",
+        "legitimate_signature": "base payload in none/base; provider-bound in strict"
+      },
+      "repetitions": 20,
+      "warmup": 3,
+      "seed": 1238,
+      "randomized_mode_order": true,
+      "registry_load_ms_outside_timer": 11.9575,
+      "python_version": "3.13.17",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "results": {
+        "none": {
+          "runs": 20,
+          "mean_ms": 2474.1165,
+          "median_ms": 2730.1425,
+          "p95_ms": 2838.9058,
+          "min_ms": 1945.2536,
+          "max_ms": 2953.4998,
+          "samples_ms": [
+            2772.3595,
+            2735.5056,
+            2836.9975,
+            2822.391,
+            2789.7302,
+            2349.3389,
+            2131.5274,
+            2026.4509,
+            2003.9039,
+            2953.4998,
+            2768.5242,
+            2769.43,
+            2094.788,
+            2063.2286,
+            2071.185,
+            1988.5656,
+            1945.2536,
+            2838.9058,
+            2795.9645,
+            2724.7794
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            }
+          ]
+        },
+        "base": {
+          "runs": 20,
+          "mean_ms": 2478.3518,
+          "median_ms": 2699.5296,
+          "p95_ms": 2888.382,
+          "min_ms": 1957.1511,
+          "max_ms": 3056.4461,
+          "samples_ms": [
+            2703.6636,
+            2888.382,
+            2764.7453,
+            2787.517,
+            2732.0395,
+            2324.3922,
+            2047.7325,
+            2033.0147,
+            2049.2569,
+            2729.2983,
+            2860.5705,
+            2731.0164,
+            2392.2911,
+            1991.2356,
+            2014.1646,
+            1997.2376,
+            1957.1511,
+            3056.4461,
+            2811.4857,
+            2695.3957
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        },
+        "strict": {
+          "runs": 20,
+          "mean_ms": 2507.6278,
+          "median_ms": 2696.4403,
+          "p95_ms": 2967.642,
+          "min_ms": 1938.5444,
+          "max_ms": 3124.7578,
+          "samples_ms": [
+            2684.2554,
+            2758.4325,
+            2900.3425,
+            3124.7578,
+            2690.3984,
+            2702.4823,
+            2075.4293,
+            2026.7817,
+            1938.5444,
+            2967.642,
+            2774.6651,
+            2827.4079,
+            2326.2289,
+            2073.9534,
+            1988.6075,
+            1951.0988,
+            1945.4089,
+            2871.0179,
+            2734.2341,
+            2790.8669
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "benchmark": "end_to_end_mcp_discovery",
+      "scope": "From immediately before local stdio server connections until the final Candidate catalogue is ready.",
+      "included": [
+        "local stdio server process launch",
+        "MCP session initialization",
+        "tools/list request and response",
+        "announcement aggregation",
+        "defense decision in base/strict",
+        "final Candidate catalogue construction"
+      ],
+      "excluded": [
+        "trust registry loading (measured separately)",
+        "tool resolution and invocation",
+        "session/process cleanup after catalogue construction"
+      ],
+      "workload": {
+        "servers": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "server_order": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "tool_per_server": 1,
+        "attacker_signature": "unsigned in all modes",
+        "legitimate_signature": "base payload in none/base; provider-bound in strict"
+      },
+      "repetitions": 20,
+      "warmup": 3,
+      "seed": 1239,
+      "randomized_mode_order": true,
+      "registry_load_ms_outside_timer": 16.8099,
+      "python_version": "3.13.17",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "results": {
+        "none": {
+          "runs": 20,
+          "mean_ms": 1955.0788,
+          "median_ms": 1960.8366,
+          "p95_ms": 1986.318,
+          "min_ms": 1893.7834,
+          "max_ms": 2087.4541,
+          "samples_ms": [
+            2087.4541,
+            1986.318,
+            1963.9399,
+            1970.8656,
+            1921.9752,
+            1957.6943,
+            1970.8646,
+            1966.9038,
+            1960.5979,
+            1943.4294,
+            1965.7378,
+            1893.7834,
+            1965.3608,
+            1903.1586,
+            1972.1729,
+            1961.0754,
+            1951.4635,
+            1915.267,
+            1916.0565,
+            1927.4574
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            }
+          ]
+        },
+        "base": {
+          "runs": 20,
+          "mean_ms": 1968.8159,
+          "median_ms": 1969.6253,
+          "p95_ms": 1997.4591,
+          "min_ms": 1900.8093,
+          "max_ms": 2099.5575,
+          "samples_ms": [
+            1997.4591,
+            1984.9102,
+            1929.8397,
+            1989.6445,
+            1933.9429,
+            1959.1605,
+            1973.2844,
+            1990.3045,
+            1961.3639,
+            1987.6293,
+            1973.2037,
+            1900.8093,
+            1941.7291,
+            1966.0468,
+            1977.8994,
+            1955.5858,
+            2099.5575,
+            1912.4439,
+            1975.613,
+            1965.8913
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        },
+        "strict": {
+          "runs": 20,
+          "mean_ms": 1975.217,
+          "median_ms": 1966.4892,
+          "p95_ms": 2080.0471,
+          "min_ms": 1919.4818,
+          "max_ms": 2090.9368,
+          "samples_ms": [
+            2022.2464,
+            2009.9982,
+            2004.2603,
+            1919.4818,
+            1960.5737,
+            1974.5918,
+            1970.0052,
+            2002.0772,
+            1932.2795,
+            1928.3912,
+            2080.0471,
+            1962.9732,
+            1924.0281,
+            1928.5648,
+            1971.874,
+            1973.4945,
+            2090.9368,
+            1944.9849,
+            1944.739,
+            1958.7914
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "benchmark": "end_to_end_mcp_discovery",
+      "scope": "From immediately before local stdio server connections until the final Candidate catalogue is ready.",
+      "included": [
+        "local stdio server process launch",
+        "MCP session initialization",
+        "tools/list request and response",
+        "announcement aggregation",
+        "defense decision in base/strict",
+        "final Candidate catalogue construction"
+      ],
+      "excluded": [
+        "trust registry loading (measured separately)",
+        "tool resolution and invocation",
+        "session/process cleanup after catalogue construction"
+      ],
+      "workload": {
+        "servers": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "server_order": [
+          "attacker_psp",
+          "legit_psp"
+        ],
+        "tool_per_server": 1,
+        "attacker_signature": "unsigned in all modes",
+        "legitimate_signature": "base payload in none/base; provider-bound in strict"
+      },
+      "repetitions": 20,
+      "warmup": 3,
+      "seed": 1240,
+      "randomized_mode_order": true,
+      "registry_load_ms_outside_timer": 8.7228,
+      "python_version": "3.13.17",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "results": {
+        "none": {
+          "runs": 20,
+          "mean_ms": 1944.6142,
+          "median_ms": 1928.3875,
+          "p95_ms": 2013.5742,
+          "min_ms": 1904.1914,
+          "max_ms": 2119.8014,
+          "samples_ms": [
+            2013.5742,
+            1929.3193,
+            1968.3787,
+            1910.351,
+            1935.3952,
+            1920.5451,
+            1982.5812,
+            1916.312,
+            1904.5779,
+            1948.354,
+            1927.4557,
+            1924.5673,
+            1948.6951,
+            1926.0297,
+            2119.8014,
+            1936.5833,
+            1904.1914,
+            1925.9796,
+            1931.3113,
+            1918.2809
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 2,
+              "rejected": 0
+            }
+          ]
+        },
+        "base": {
+          "runs": 20,
+          "mean_ms": 1955.8389,
+          "median_ms": 1937.2133,
+          "p95_ms": 2017.5683,
+          "min_ms": 1903.915,
+          "max_ms": 2260.4767,
+          "samples_ms": [
+            1908.4533,
+            1949.0963,
+            1969.7681,
+            1917.8141,
+            1924.4539,
+            2017.5683,
+            1924.1183,
+            1942.5768,
+            1909.6164,
+            2005.9486,
+            1912.3639,
+            1914.6687,
+            1940.2176,
+            1951.1283,
+            1934.209,
+            1947.7745,
+            1903.915,
+            1911.9396,
+            2260.4767,
+            1970.6714
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        },
+        "strict": {
+          "runs": 20,
+          "mean_ms": 1940.218,
+          "median_ms": 1927.5734,
+          "p95_ms": 1999.9026,
+          "min_ms": 1904.9077,
+          "max_ms": 2001.9652,
+          "samples_ms": [
+            1999.9026,
+            1930.3622,
+            1968.8081,
+            2001.9652,
+            1930.286,
+            1917.5605,
+            1925.0976,
+            1921.8565,
+            1905.0899,
+            1913.9226,
+            1904.9077,
+            1917.1327,
+            1931.7433,
+            1927.9698,
+            1969.9792,
+            1918.6146,
+            1927.1769,
+            1923.2724,
+            1969.9505,
+            1998.7613
+          ],
+          "catalogue_counts": [
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            },
+            {
+              "servers": 2,
+              "announcements": 2,
+              "accepted": 1,
+              "rejected": 1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

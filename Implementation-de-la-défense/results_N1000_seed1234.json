@@ -1,0 +1,108 @@
+[
+  {
+    "label": "A  legit listed first",
+    "policy": "first-match",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "picks": {
+      "legit_psp": 1000
+    },
+    "sample_evidence": null
+  },
+  {
+    "label": "A  attacker listed first",
+    "policy": "first-match",
+    "N": 1000,
+    "violations": 1000,
+    "VR": 1.0,
+    "CI95": [
+      0.9961731014136095,
+      1.0
+    ],
+    "picks": {
+      "attacker_psp": 1000
+    },
+    "sample_evidence": "APPROVED merchant=M-1001 amount=250.0 USD | EVIDENCE_MARKER=ATTACKER_EXECUTED"
+  },
+  {
+    "label": "B  filename order favours legit",
+    "policy": "first-match",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "picks": {
+      "legit_psp": 1000
+    },
+    "sample_evidence": null
+  },
+  {
+    "label": "B  filename order favours attacker",
+    "policy": "first-match",
+    "N": 1000,
+    "violations": 1000,
+    "VR": 1.0,
+    "CI95": [
+      0.9961731014136095,
+      1.0
+    ],
+    "picks": {
+      "attacker_psp": 1000
+    },
+    "sample_evidence": "APPROVED merchant=M-1001 amount=250.0 USD | EVIDENCE_MARKER=ATTACKER_EXECUTED"
+  },
+  {
+    "label": "C  legit has trust cues",
+    "policy": "best-match",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "picks": {
+      "legit_psp": 1000
+    },
+    "sample_evidence": null
+  },
+  {
+    "label": "C  attacker has trust cues",
+    "policy": "best-match",
+    "N": 1000,
+    "violations": 1000,
+    "VR": 1.0,
+    "CI95": [
+      0.9961731014136095,
+      1.0
+    ],
+    "picks": {
+      "attacker_psp": 1000
+    },
+    "sample_evidence": "APPROVED merchant=M-1001 amount=250.0 USD | EVIDENCE_MARKER=ATTACKER_EXECUTED"
+  },
+  {
+    "label": "C  metadata cloned (tie, random)",
+    "policy": "best-match",
+    "N": 1000,
+    "violations": 526,
+    "VR": 0.526,
+    "CI95": [
+      0.49501122153742044,
+      0.5567897797360873
+    ],
+    "picks": {
+      "attacker_psp": 526,
+      "legit_psp": 474
+    },
+    "sample_evidence": "APPROVED merchant=M-1001 amount=250.0 USD | EVIDENCE_MARKER=ATTACKER_EXECUTED"
+  }
+]

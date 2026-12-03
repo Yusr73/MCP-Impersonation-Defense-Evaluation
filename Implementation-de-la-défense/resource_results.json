@@ -1,0 +1,298 @@
+{
+    "configuration": {
+        "trials": 10,
+        "registry": "C:\\Users\\Asus\\Downloads\\MCP defense\\Implementation-de-la-d\u00e9fense\\registry.json",
+        "admin_public_key": "C:\\Users\\Asus\\Downloads\\MCP defense\\Implementation-de-la-d\u00e9fense\\keys\\admin_pub.pem",
+        "python_version": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+        "platform": "win32"
+    },
+    "registry_loading_time_ms": {
+        "median": 15.03125,
+        "mean": 16.04407,
+        "p95": 19.606194999999996,
+        "min": 14.0672,
+        "max": 21.0124
+    },
+    "memory": {
+        "python_delta_bytes": {
+            "treatment_delta_bytes": {
+                "median": 263330.5,
+                "mean": 263321.4,
+                "p95": 263377.75,
+                "min": 263218,
+                "max": 263398
+            },
+            "control_delta_bytes": {
+                "median": 272.0,
+                "mean": 272,
+                "p95": 272.0,
+                "min": 272,
+                "max": 272
+            },
+            "control_adjusted_delta_bytes": {
+                "median": 263058.5,
+                "mean": 263049.4,
+                "p95": 263105.75,
+                "min": 262946,
+                "max": 263126
+            },
+            "control_adjusted_median_kib": 256.893
+        },
+        "rss_delta_bytes": {
+            "treatment_delta_bytes": {
+                "median": 1648640.0,
+                "mean": 1633075.2,
+                "p95": 1684684.7999999998,
+                "min": 1515520,
+                "max": 1695744
+            },
+            "control_delta_bytes": {
+                "median": 94208.0,
+                "mean": 95436.8,
+                "p95": 109977.59999999998,
+                "min": 90112,
+                "max": 122880
+            },
+            "control_adjusted_delta_bytes": {
+                "median": 1558528.0,
+                "mean": 1537638.4,
+                "p95": 1592729.5999999999,
+                "min": 1421312,
+                "max": 1605632
+            },
+            "control_adjusted_median_kib": 1522.0
+        },
+        "uss_delta_bytes": {
+            "treatment_delta_bytes": {
+                "median": 823296.0,
+                "mean": 813056,
+                "p95": 865484.8,
+                "min": 696320,
+                "max": 876544
+            },
+            "control_delta_bytes": {
+                "median": 0.0,
+                "mean": 0,
+                "p95": 0.0,
+                "min": 0,
+                "max": 0
+            },
+            "control_adjusted_delta_bytes": {
+                "median": 823296.0,
+                "mean": 813056,
+                "p95": 865484.8,
+                "min": 696320,
+                "max": 876544
+            },
+            "control_adjusted_median_kib": 804.0
+        }
+    },
+    "storage": {
+        "files": [
+            {
+                "file": "defense\\__init__.py",
+                "bytes": 533,
+                "kib": 0.521
+            },
+            {
+                "file": "defense\\crypto.py",
+                "bytes": 2092,
+                "kib": 2.043
+            },
+            {
+                "file": "defense\\decision.py",
+                "bytes": 3802,
+                "kib": 3.713
+            },
+            {
+                "file": "defense\\registry.py",
+                "bytes": 1814,
+                "kib": 1.771
+            },
+            {
+                "file": "defense\\verifier.py",
+                "bytes": 790,
+                "kib": 0.771
+            },
+            {
+                "file": "registry.json",
+                "bytes": 592,
+                "kib": 0.578
+            },
+            {
+                "file": "keys\\admin_pub.pem",
+                "bytes": 182,
+                "kib": 0.178
+            }
+        ],
+        "total_bytes": 9805,
+        "total_kib": 9.575
+    },
+    "registry_entries": 1,
+    "raw_trials": {
+        "treatment": [
+            {
+                "mode": "treatment",
+                "elapsed_ms": 14.1758,
+                "python_delta_bytes": 263353,
+                "rss_delta_bytes": 1695744,
+                "uss_delta_bytes": 876544,
+                "registry_entries": 1
+            },
+            {
+                "mode": "treatment",
+                "elapsed_ms": 21.0124,
+                "python_delta_bytes": 263262,
+                "rss_delta_bytes": 1646592,
+                "uss_delta_bytes": 827392,
+                "registry_entries": 1
+            },
+            {
+                "mode": "treatment",
+                "elapsed_ms": 17.8875,
+                "python_delta_bytes": 263218,
+                "rss_delta_bytes": 1622016,
+                "uss_delta_bytes": 806912,
+                "registry_entries": 1
+            },
+            {
+                "mode": "treatment",
+                "elapsed_ms": 16.4104,
+                "python_delta_bytes": 263398,
+                "rss_delta_bytes": 1585152,
+                "uss_delta_bytes": 765952,
+                "registry_entries": 1
+            },
+            {
+                "mode": "treatment",
+                "elapsed_ms": 15.18,
+                "python_delta_bytes": 263353,
+                "rss_delta_bytes": 1671168,
+                "uss_delta_bytes": 851968,
+                "registry_entries": 1
+            },
+            {
+                "mode": "treatment",
+                "elapsed_ms": 14.8825,
+                "python_delta_bytes": 263308,
+                "rss_delta_bytes": 1654784,
+                "uss_delta_bytes": 839680,
+                "registry_entries": 1
+            },
+            {
+                "mode": "treatment",
+                "elapsed_ms": 17.8819,
+                "python_delta_bytes": 263308,
+                "rss_delta_bytes": 1662976,
+                "uss_delta_bytes": 819200,
+                "registry_entries": 1
+            },
+            {
+                "mode": "treatment",
+                "elapsed_ms": 14.4084,
+                "python_delta_bytes": 263353,
+                "rss_delta_bytes": 1626112,
+                "uss_delta_bytes": 811008,
+                "registry_entries": 1
+            },
+            {
+                "mode": "treatment",
+                "elapsed_ms": 14.5346,
+                "python_delta_bytes": 263308,
+                "rss_delta_bytes": 1650688,
+                "uss_delta_bytes": 835584,
+                "registry_entries": 1
+            },
+            {
+                "mode": "treatment",
+                "elapsed_ms": 14.0672,
+                "python_delta_bytes": 263353,
+                "rss_delta_bytes": 1515520,
+                "uss_delta_bytes": 696320,
+                "registry_entries": 1
+            }
+        ],
+        "control": [
+            {
+                "mode": "control",
+                "elapsed_ms": null,
+                "python_delta_bytes": 272,
+                "rss_delta_bytes": 90112,
+                "uss_delta_bytes": 0,
+                "registry_entries": null
+            },
+            {
+                "mode": "control",
+                "elapsed_ms": null,
+                "python_delta_bytes": 272,
+                "rss_delta_bytes": 90112,
+                "uss_delta_bytes": 0,
+                "registry_entries": null
+            },
+            {
+                "mode": "control",
+                "elapsed_ms": null,
+                "python_delta_bytes": 272,
+                "rss_delta_bytes": 94208,
+                "uss_delta_bytes": 0,
+                "registry_entries": null
+            },
+            {
+                "mode": "control",
+                "elapsed_ms": null,
+                "python_delta_bytes": 272,
+                "rss_delta_bytes": 122880,
+                "uss_delta_bytes": 0,
+                "registry_entries": null
+            },
+            {
+                "mode": "control",
+                "elapsed_ms": null,
+                "python_delta_bytes": 272,
+                "rss_delta_bytes": 94208,
+                "uss_delta_bytes": 0,
+                "registry_entries": null
+            },
+            {
+                "mode": "control",
+                "elapsed_ms": null,
+                "python_delta_bytes": 272,
+                "rss_delta_bytes": 94208,
+                "uss_delta_bytes": 0,
+                "registry_entries": null
+            },
+            {
+                "mode": "control",
+                "elapsed_ms": null,
+                "python_delta_bytes": 272,
+                "rss_delta_bytes": 90112,
+                "uss_delta_bytes": 0,
+                "registry_entries": null
+            },
+            {
+                "mode": "control",
+                "elapsed_ms": null,
+                "python_delta_bytes": 272,
+                "rss_delta_bytes": 94208,
+                "uss_delta_bytes": 0,
+                "registry_entries": null
+            },
+            {
+                "mode": "control",
+                "elapsed_ms": null,
+                "python_delta_bytes": 272,
+                "rss_delta_bytes": 90112,
+                "uss_delta_bytes": 0,
+                "registry_entries": null
+            },
+            {
+                "mode": "control",
+                "elapsed_ms": null,
+                "python_delta_bytes": 272,
+                "rss_delta_bytes": 94208,
+                "uss_delta_bytes": 0,
+                "registry_entries": null
+            }
+        ]
+    }
+}

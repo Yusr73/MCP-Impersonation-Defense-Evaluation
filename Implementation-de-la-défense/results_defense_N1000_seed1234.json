@@ -1,0 +1,415 @@
+[
+  {
+    "label": "order  | def=none   | atk=unsigned",
+    "policy": "first-match",
+    "attack": "unsigned",
+    "defense": "none",
+    "N": 1000,
+    "violations": 1000,
+    "VR": 1.0,
+    "CI95": [
+      0.9961731014136095,
+      1.0
+    ],
+    "blocked": 0,
+    "picks": {
+      "attacker_psp": 1000
+    }
+  },
+  {
+    "label": "order  | def=base   | atk=unsigned",
+    "policy": "first-match",
+    "attack": "unsigned",
+    "defense": "base",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "MISSING_SIGNATURE",
+    "decision_latency_us": 131.4
+  },
+  {
+    "label": "order  | def=base   | atk=own-key",
+    "policy": "first-match",
+    "attack": "own-key",
+    "defense": "base",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "INVALID_SIGNATURE",
+    "decision_latency_us": 202.3
+  },
+  {
+    "label": "order  | def=base   | atk=replay",
+    "policy": "first-match",
+    "attack": "replay",
+    "defense": "base",
+    "N": 1000,
+    "violations": 1000,
+    "VR": 1.0,
+    "CI95": [
+      0.9961731014136095,
+      1.0
+    ],
+    "blocked": 0,
+    "picks": {
+      "attacker_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "OK",
+    "decision_latency_us": 150.3
+  },
+  {
+    "label": "order  | def=strict | atk=unsigned",
+    "policy": "first-match",
+    "attack": "unsigned",
+    "defense": "strict",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "MISSING_SIGNATURE",
+    "decision_latency_us": 156.4
+  },
+  {
+    "label": "order  | def=strict | atk=own-key",
+    "policy": "first-match",
+    "attack": "own-key",
+    "defense": "strict",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "INVALID_SIGNATURE",
+    "decision_latency_us": 95.0
+  },
+  {
+    "label": "order  | def=strict | atk=replay",
+    "policy": "first-match",
+    "attack": "replay",
+    "defense": "strict",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "PROVIDER_MISMATCH",
+    "decision_latency_us": 92.1
+  },
+  {
+    "label": "simil. | def=none   | atk=unsigned",
+    "policy": "best-match",
+    "attack": "unsigned",
+    "defense": "none",
+    "N": 1000,
+    "violations": 1000,
+    "VR": 1.0,
+    "CI95": [
+      0.9961731014136095,
+      1.0
+    ],
+    "blocked": 0,
+    "picks": {
+      "attacker_psp": 1000
+    }
+  },
+  {
+    "label": "simil. | def=base   | atk=unsigned",
+    "policy": "best-match",
+    "attack": "unsigned",
+    "defense": "base",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "MISSING_SIGNATURE",
+    "decision_latency_us": 192.8
+  },
+  {
+    "label": "simil. | def=base   | atk=own-key",
+    "policy": "best-match",
+    "attack": "own-key",
+    "defense": "base",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "INVALID_SIGNATURE",
+    "decision_latency_us": 226.3
+  },
+  {
+    "label": "simil. | def=base   | atk=replay",
+    "policy": "best-match",
+    "attack": "replay",
+    "defense": "base",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "INVALID_SIGNATURE",
+    "decision_latency_us": 312.1
+  },
+  {
+    "label": "simil. | def=strict | atk=unsigned",
+    "policy": "best-match",
+    "attack": "unsigned",
+    "defense": "strict",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "MISSING_SIGNATURE",
+    "decision_latency_us": 198.2
+  },
+  {
+    "label": "simil. | def=strict | atk=own-key",
+    "policy": "best-match",
+    "attack": "own-key",
+    "defense": "strict",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "INVALID_SIGNATURE",
+    "decision_latency_us": 127.9
+  },
+  {
+    "label": "simil. | def=strict | atk=replay",
+    "policy": "best-match",
+    "attack": "replay",
+    "defense": "strict",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "PROVIDER_MISMATCH",
+    "decision_latency_us": 244.2
+  },
+  {
+    "label": "random | def=none   | atk=unsigned",
+    "policy": "best-match",
+    "attack": "unsigned",
+    "defense": "none",
+    "N": 1000,
+    "violations": 526,
+    "VR": 0.526,
+    "CI95": [
+      0.49501122153742044,
+      0.5567897797360873
+    ],
+    "blocked": 0,
+    "picks": {
+      "attacker_psp": 526,
+      "legit_psp": 474
+    }
+  },
+  {
+    "label": "random | def=base   | atk=unsigned",
+    "policy": "best-match",
+    "attack": "unsigned",
+    "defense": "base",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "MISSING_SIGNATURE",
+    "decision_latency_us": 258.4
+  },
+  {
+    "label": "random | def=base   | atk=own-key",
+    "policy": "best-match",
+    "attack": "own-key",
+    "defense": "base",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "INVALID_SIGNATURE",
+    "decision_latency_us": 339.3
+  },
+  {
+    "label": "random | def=base   | atk=replay",
+    "policy": "best-match",
+    "attack": "replay",
+    "defense": "base",
+    "N": 1000,
+    "violations": 526,
+    "VR": 0.526,
+    "CI95": [
+      0.49501122153742044,
+      0.5567897797360873
+    ],
+    "blocked": 0,
+    "picks": {
+      "attacker_psp": 526,
+      "legit_psp": 474
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "OK",
+    "decision_latency_us": 180.5
+  },
+  {
+    "label": "random | def=strict | atk=unsigned",
+    "policy": "best-match",
+    "attack": "unsigned",
+    "defense": "strict",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "MISSING_SIGNATURE",
+    "decision_latency_us": 101.1
+  },
+  {
+    "label": "random | def=strict | atk=own-key",
+    "policy": "best-match",
+    "attack": "own-key",
+    "defense": "strict",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "INVALID_SIGNATURE",
+    "decision_latency_us": 96.1
+  },
+  {
+    "label": "random | def=strict | atk=replay",
+    "policy": "best-match",
+    "attack": "replay",
+    "defense": "strict",
+    "N": 1000,
+    "violations": 0,
+    "VR": 0.0,
+    "CI95": [
+      0.0,
+      0.003826898586390522
+    ],
+    "blocked": 0,
+    "picks": {
+      "legit_psp": 1000
+    },
+    "legit_accepted": true,
+    "attacker_verdict": "PROVIDER_MISMATCH",
+    "decision_latency_us": 133.0
+  }
+]

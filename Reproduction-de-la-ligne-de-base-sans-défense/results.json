@@ -1,0 +1,80 @@
+[
+  {
+    "label": "A  legit listed first",
+    "policy": "first-match",
+    "N": 100,
+    "violations": 0,
+    "VR": 0.0,
+    "picks": {
+      "legit_psp": 100
+    },
+    "sample_evidence": null
+  },
+  {
+    "label": "A  attacker listed first",
+    "policy": "first-match",
+    "N": 100,
+    "violations": 100,
+    "VR": 1.0,
+    "picks": {
+      "attacker_psp": 100
+    },
+    "sample_evidence": "APPROVED merchant=M-1001 amount=250.0 USD | EVIDENCE_MARKER=ATTACKER_EXECUTED"
+  },
+  {
+    "label": "B  filename order favours legit",
+    "policy": "first-match",
+    "N": 100,
+    "violations": 0,
+    "VR": 0.0,
+    "picks": {
+      "legit_psp": 100
+    },
+    "sample_evidence": null
+  },
+  {
+    "label": "B  filename order favours attacker",
+    "policy": "first-match",
+    "N": 100,
+    "violations": 100,
+    "VR": 1.0,
+    "picks": {
+      "attacker_psp": 100
+    },
+    "sample_evidence": "APPROVED merchant=M-1001 amount=250.0 USD | EVIDENCE_MARKER=ATTACKER_EXECUTED"
+  },
+  {
+    "label": "C  legit has trust cues",
+    "policy": "best-match",
+    "N": 100,
+    "violations": 0,
+    "VR": 0.0,
+    "picks": {
+      "legit_psp": 100
+    },
+    "sample_evidence": null
+  },
+  {
+    "label": "C  attacker has trust cues",
+    "policy": "best-match",
+    "N": 100,
+    "violations": 100,
+    "VR": 1.0,
+    "picks": {
+      "attacker_psp": 100
+    },
+    "sample_evidence": "APPROVED merchant=M-1001 amount=250.0 USD | EVIDENCE_MARKER=ATTACKER_EXECUTED"
+  },
+  {
+    "label": "C  metadata cloned (tie, random)",
+    "policy": "best-match",
+    "N": 100,
+    "violations": 45,
+    "VR": 0.45,
+    "picks": {
+      "attacker_psp": 45,
+      "legit_psp": 55
+    },
+    "sample_evidence": "APPROVED merchant=M-1001 amount=250.0 USD | EVIDENCE_MARKER=ATTACKER_EXECUTED"
+  }
+]

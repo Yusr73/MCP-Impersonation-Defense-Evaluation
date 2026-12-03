@@ -1,0 +1,163 @@
+"""
+Run the end-to-end MCP discovery benchmark in independent Python processes
+and consolidate the results.
+
+Default: 7 independent processes, each with 3 warm-up rounds and 20 measured
+rounds per mode (none/base/strict).
+"""
+
+import argparse
+import json
+import math
+import statistics
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent
+BENCHMARK = ROOT / "end_to_end_benchmark.py"
+DEFAULT_OUTPUT = ROOT / "results_end_to_end.json"
+MODES = ("none", "base", "strict")
+
+
+def percentile(values, p):
+    ordered = sorted(values)
+    index = max(0, math.ceil(p * len(ordered)) - 1)
+    return ordered[index]
+
+
+def aggregate(process_results):
+    aggregated = {}
+
+    for mode in MODES:
+        process_stats = [
+            result["results"][mode]
+            for result in process_results
+        ]
+
+        medians = [item["median_ms"] for item in process_stats]
+        means = [item["mean_ms"] for item in process_stats]
+        p95s = [item["p95_ms"] for item in process_stats]
+
+        aggregated[mode] = {
+            "median_of_process_medians_ms": round(
+                statistics.median(medians), 4
+            ),
+            "median_of_process_means_ms": round(
+                statistics.median(means), 4
+            ),
+            "median_of_process_p95_ms": round(
+                statistics.median(p95s), 4
+            ),
+            "process_median_range_ms": [
+                round(min(medians), 4),
+                round(max(medians), 4),
+            ],
+            "process_mean_range_ms": [
+                round(min(means), 4),
+                round(max(means), 4),
+            ],
+            "process_p95_range_ms": [
+                round(min(p95s), 4),
+                round(max(p95s), 4),
+            ],
+        }
+
+    baseline = aggregated["none"]["median_of_process_medians_ms"]
+    for mode in ("base", "strict"):
+        measured = aggregated[mode]["median_of_process_medians_ms"]
+        overhead = measured - baseline
+        aggregated[mode]["overhead_vs_none_ms"] = round(overhead, 4)
+        aggregated[mode]["overhead_vs_none_percent"] = (
+            round((overhead / baseline) * 100, 2)
+            if baseline > 0 else None
+        )
+
+    return aggregated
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Repeat and consolidate the end-to-end MCP benchmark."
+    )
+    parser.add_argument("--processes", type=int, default=7)
+    parser.add_argument("--repetitions", type=int, default=20)
+    parser.add_argument("--warmup", type=int, default=3)
+    parser.add_argument("--seed", type=int, default=1234)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
+
+    if args.processes < 1:
+        parser.error("--processes must be >= 1")
+    if args.repetitions < 1 or args.warmup < 0:
+        parser.error("--repetitions must be >= 1 and --warmup must be >= 0")
+    if not BENCHMARK.is_file():
+        parser.error(f"Benchmark script not found: {BENCHMARK}")
+
+    process_results = []
+
+    with tempfile.TemporaryDirectory(prefix="mcp_e2e_bench_") as temp_dir:
+        temp_path = Path(temp_dir)
+
+        for process_index in range(args.processes):
+            process_output = temp_path / f"process_{process_index + 1}.json"
+            process_seed = args.seed + process_index
+
+            command = [
+                sys.executable,
+                str(BENCHMARK),
+                "--repetitions", str(args.repetitions),
+                "--warmup", str(args.warmup),
+                "--seed", str(process_seed),
+                "--output", str(process_output),
+            ]
+
+            print(
+                f"[{process_index + 1}/{args.processes}] "
+                f"Running independent process (seed={process_seed})..."
+            )
+            completed = subprocess.run(
+                command,
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+            )
+
+            if completed.returncode != 0:
+                print(completed.stdout)
+                print(completed.stderr, file=sys.stderr)
+                raise SystemExit(
+                    f"Benchmark process {process_index + 1} failed."
+                )
+
+            process_results.append(
+                json.loads(process_output.read_text(encoding="utf-8"))
+            )
+
+    output = {
+        "benchmark": "repeated_end_to_end_mcp_discovery",
+        "independent_processes": args.processes,
+        "repetitions_per_mode_per_process": args.repetitions,
+        "warmup_per_mode_per_process": args.warmup,
+        "base_seed": args.seed,
+        "aggregation": (
+            "For each mode, report the median across independent processes "
+            "of the per-process median, mean, and P95. Ranges show the minimum "
+            "and maximum process-level statistic."
+        ),
+        "aggregate_results": aggregate(process_results),
+        "process_results": process_results,
+    }
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(output, indent=2), encoding="utf-8")
+
+    print("\n=== CONSOLIDATED END-TO-END RESULTS ===")
+    print(json.dumps(output["aggregate_results"], indent=2))
+    print(f"\nSaved: {args.output}")
+
+
+if __name__ == "__main__":
+    main()
